@@ -10,7 +10,7 @@ final class Database
     private const HOST    = '127.0.0.1';
     private const NAME    = 'hospital_management_system';
     private const USER    = 'root';
-    private const PASS    = '';          // XAMPP default is empty
+    private const PASS    = 'NewPass123';          // XAMPP default is empty
     private const CHARSET = 'utf8mb4';
 
     private static ?PDO $pdo = null;

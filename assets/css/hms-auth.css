@@ -1,0 +1,94 @@
+:root {
+  --ink: #1c2a33;
+  --muted: #5b6b73;
+  --teal: #0e5f63;
+  --teal-dark: #0a4549;
+  --mist: #eef3f3;
+  --line: #d3dddd;
+  --paper: #ffffff;
+  --alert: #b3261e;
+  --alert-bg: #fbeceb;
+  --warn: #7a5200;
+  --warn-bg: #fdf3dc;
+  --ok: #17603a;
+  --ok-bg: #e6f4ec;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--mist);
+}
+a { color: var(--teal); }
+:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+
+/* ---------- Login ---------- */
+.login { min-height: 100vh; display: grid; grid-template-columns: 5fr 6fr; }
+.login-side {
+  background: var(--teal-dark);
+  color: #e6f2f2;
+  padding: 3rem;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.login-side h1 { margin: 0 0 .75rem; font-size: 2.4rem; line-height: 1.1; letter-spacing: -.01em; }
+.login-side p { margin: 0; max-width: 28ch; color: #b9d6d7; }
+.login-main { display: flex; align-items: center; justify-content: center; padding: 2rem 1.25rem; background: var(--paper); }
+.login-form { width: 100%; max-width: 22rem; }
+.login-form h2 { margin: 0 0 1.5rem; font-size: 1.4rem; }
+.field { margin-bottom: 1.1rem; }
+.field label { display: block; margin-bottom: .3rem; font-weight: 600; font-size: .95rem; }
+.field input {
+  width: 100%; padding: .65rem .75rem; font: inherit;
+  border: 1px solid #8fa3a6; border-radius: 4px; background: #fff; color: var(--ink);
+}
+.field input:focus { border-color: var(--teal); }
+.btn {
+  display: inline-block; width: 100%; padding: .7rem 1rem; font: inherit; font-weight: 600;
+  color: #fff; background: var(--teal); border: 0; border-radius: 4px; cursor: pointer;
+}
+.btn:hover { background: var(--teal-dark); }
+.btn-quiet {
+  width: auto; padding: .4rem .8rem; font-weight: 500; font-size: .9rem;
+  color: var(--ink); background: transparent; border: 1px solid var(--line);
+}
+.btn-quiet:hover { background: var(--mist); }
+.notice { padding: .7rem .9rem; margin-bottom: 1.1rem; border-radius: 4px; font-size: .95rem; }
+.notice-error   { background: var(--alert-bg); color: var(--alert); }
+.notice-warning { background: var(--warn-bg);  color: var(--warn); }
+.notice-success { background: var(--ok-bg);    color: var(--ok); }
+.hint { margin-top: 1.5rem; font-size: .85rem; color: var(--muted); }
+
+/* ---------- App shell ---------- */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .75rem 1.5rem; background: var(--teal-dark); color: #fff;
+}
+.topbar .brand { font-weight: 700; letter-spacing: .01em; }
+.topbar .who { display: flex; align-items: center; gap: 1rem; font-size: .95rem; }
+.topbar .who span { color: #b9d6d7; }
+.topbar form { margin: 0; }
+.topbar .btn-quiet { color: #fff; border-color: #4d8386; }
+.topbar .btn-quiet:hover { background: var(--teal); }
+.page { max-width: 62rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+.page h1 { margin: 0 0 .25rem; font-size: 1.7rem; }
+.page .lead { margin: 0 0 1.75rem; color: var(--muted); }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; margin-bottom: 1.5rem; }
+.panel h2 { margin: 0; padding: .85rem 1.1rem; font-size: 1.05rem; border-bottom: 1px solid var(--line); }
+.facts { display: flex; flex-wrap: wrap; margin: 0; }
+.facts div { flex: 1 1 10rem; padding: 1rem 1.1rem; border-right: 1px solid var(--line); }
+.facts div:last-child { border-right: 0; }
+.facts dt { font-size: .85rem; color: var(--muted); }
+.facts dd { margin: .15rem 0 0; font-size: 1.5rem; font-weight: 700; }
+.modules { list-style: none; margin: 0; padding: 0; }
+.modules li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 1.1rem; border-bottom: 1px solid var(--line); }
+.modules li:last-child { border-bottom: 0; }
+.modules .status { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .login { grid-template-columns: 1fr; }
+  .login-side { padding: 2rem 1.5rem; justify-content: flex-start; }
+  .login-side h1 { font-size: 1.8rem; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .facts div { border-right: 0; border-bottom: 1px solid var(--line); }
+}
